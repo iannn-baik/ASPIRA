@@ -40,7 +40,7 @@
 
         <div class="menu-label">AKUN</div>
         <nav>
-            <a href="#" class="menu">
+            <a href="{{ route('mahasiswa.profil') }}" class="menu">
                 <span>♙</span> Profil Saya
             </a>
         </nav>
