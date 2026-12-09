@@ -16,7 +16,7 @@ class LaporanController extends Controller
 {
     public function index(Request $request)
     {
-        $laporan = Laporan::with(['status', 'jenis', 'kategori'])
+        $laporan = Laporan::with(['status', 'jenis', 'kategori', 'tanggapan'])
             ->where('id_akun', $request->user()->id_akun)
             ->latest('tanggal_laporan')
             ->paginate(10);

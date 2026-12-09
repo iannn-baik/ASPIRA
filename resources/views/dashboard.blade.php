@@ -1,4 +1,3 @@
-<!-- 
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,64 +9,62 @@
 <body>
 
 <div class="app">
+
     <aside class="sidebar" id="sidebar">
+
         <div class="brand">
-            <div class="brand-logo">A</div>
-            <div>
-                <h2>ASPIRA</h2>
-                <small>Aspirasi Mahasiswa</small>
-            </div>
+            <img src="{{ asset('images/aspira-logo.webp') }}"
+                 alt="ASPIRA"
+                 style="width: 145px; height: auto; object-fit: contain;">
         </div>
 
         <div class="menu-label">MENU UTAMA</div>
 
         <nav>
-            <a href="{{ route('beranda') }}" class="menu">
-                <span>⌂</span> Beranda
-            </a>
             <a href="{{ route('mahasiswa.dashboard') }}" class="menu active">
                 <span>▦</span> Dashboard
             </a>
+
             <a href="{{ route('laporan.create') }}" class="menu">
                 <span>＋</span> Buat Laporan
             </a>
+
             <a href="{{ route('laporan.index') }}" class="menu">
                 <span>▤</span> Riwayat Laporan
-            </a>
-            <a href="{{ route('faq') }}" class="menu">
-                <span>◉</span> Informasi
-            </a>
-        </nav>
-
-        <div class="menu-label">AKUN</div>
-        <nav>
-            <a href="#" class="menu">
-                <span>♙</span> Profil Saya
             </a>
         </nav>
 
         <div class="sidebar-bottom">
             <div class="help-box">
                 <strong>Butuh bantuan?</strong>
-                <p>Hubungi layanan bantuan ASPIRA.</p>
+                <p>Kunjungi halaman FAQ untuk informasi penggunaan ASPIRA.</p>
+                <a href="{{ route('faq') }}">Lihat FAQ →</a>
             </div>
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button class="logout" type="submit">↪ Keluar</button>
+                <button class="logout" type="submit">
+                    ↪ Keluar
+                </button>
             </form>
         </div>
+
     </aside>
 
     <main class="main">
+
         <header class="topbar">
             <button class="hamburger" onclick="toggleSidebar()">☰</button>
-            <div class="breadcrumb">Halaman / <strong>Dashboard</strong></div>
+
+            <div class="breadcrumb">
+                Halaman / <strong>Dashboard</strong>
+            </div>
 
             <div class="user-info">
                 <div class="avatar">
                     {{ strtoupper(substr(auth()->user()->nama_lengkap, 0, 1)) }}
                 </div>
+
                 <div>
                     <strong>{{ auth()->user()->nama_lengkap }}</strong>
                     <small>Mahasiswa</small>
@@ -76,6 +73,7 @@
         </header>
 
         <section class="content">
+
             @php
                 $laporanQuery = \App\Models\Laporan::where(
                     'id_akun',
@@ -109,23 +107,33 @@
             <div class="welcome">
                 <div>
                     <p class="eyebrow">DASHBOARD MAHASISWA</p>
-                    <h1>Halo, {{ auth()->user()->nama_lengkap }}!</h1>
-                    <p>Selamat datang di layanan aspirasi dan pengaduan mahasiswa.</p>
+
+                    <h1>
+                        Halo, {{ auth()->user()->nama_lengkap }}!
+                    </h1>
+
+                    <p>
+                        Pantau dan kelola laporan aspirasi maupun pengaduanmu
+                        melalui satu halaman.
+                    </p>
                 </div>
+
                 <div class="welcome-icon">✦</div>
             </div>
 
             <div class="section-heading">
                 <div>
                     <h2>Ringkasan Laporan</h2>
-                    <p>Pantau perkembangan laporan yang kamu kirimkan.</p>
+                    <p>Perkembangan seluruh laporan yang kamu kirimkan.</p>
                 </div>
+
                 <a href="{{ route('laporan.create') }}" class="primary-button">
                     ＋ Buat Laporan
                 </a>
             </div>
 
             <div class="stats">
+
                 <div class="stat-card">
                     <div class="stat-icon blue">▤</div>
                     <div>
@@ -157,25 +165,31 @@
                         <h2>{{ $selesai }}</h2>
                     </div>
                 </div>
+
             </div>
 
             <div class="section-heading report-heading">
                 <div>
                     <h2>Laporan Terbaru</h2>
-                    <p>Daftar laporan yang sudah kamu kirimkan.</p>
+                    <p>Lima laporan terakhir yang kamu kirimkan.</p>
                 </div>
+
                 <a href="{{ route('laporan.index') }}" class="text-link">
                     Lihat semua →
                 </a>
             </div>
 
             <div class="report-container">
+
                 @forelse($reports as $report)
+
                     <div class="report-item">
+
                         <div class="report-icon">▤</div>
 
                         <div class="report-detail">
                             <strong>{{ $report->judul }}</strong>
+
                             <small>
                                 {{ $report->jenis->nama_jenis ?? 'Laporan' }}
                                 · {{ $report->tanggal_laporan }}
@@ -185,19 +199,30 @@
                         <span class="status">
                             {{ $report->status->nama_status ?? 'Belum ada status' }}
                         </span>
+
                     </div>
+
                 @empty
+
                     <div class="empty-state">
                         <div>▤</div>
                         <strong>Belum ada laporan</strong>
                         <p>Kamu belum mengirimkan laporan apa pun.</p>
+
+                        <a href="{{ route('laporan.create') }}"
+                           class="primary-button">
+                            Buat Laporan Pertama
+                        </a>
                     </div>
+
                 @endforelse
+
             </div>
 
             <footer>
                 © {{ date('Y') }} ASPIRA — Layanan Aspirasi dan Pengaduan Mahasiswa
             </footer>
+
         </section>
     </main>
 </div>
@@ -209,4 +234,4 @@ function toggleSidebar() {
 </script>
 
 </body>
-</html> -->
+</html>

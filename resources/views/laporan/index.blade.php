@@ -33,6 +33,9 @@
                     </div>
                     <h3>{{ $item->judul }}</h3>
                     <p>{{ \Illuminate\Support\Str::limit($item->isi_laporan, 160) }}</p>
+                    @foreach($item->tanggapan as $t)
+                        <p><strong>Tanggapan admin:</strong> {{ $t->isi_tanggapan }}</p>
+                    @endforeach
                     <small>
                         {{ $item->kategori->nama_kategori ?? '-' }}
                         · {{ $item->tanggal_laporan?->translatedFormat('d M Y, H:i') }}

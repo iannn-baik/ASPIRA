@@ -47,10 +47,16 @@
         }
 
         .logo {
-            font-size: 27px;
-            font-weight: 800;
-            letter-spacing: 1px;
             margin-bottom: 55px;
+        }
+
+        .logo img {
+            display: block;
+            width: 190px;
+            max-width: 100%;
+            height: 76px;
+            object-fit: contain;
+            object-position: left center;
         }
 
         .logo span {
@@ -220,7 +226,7 @@
 <div class="container">
 
     <div class="left-panel">
-        <div class="logo">ASP<span>IRA</span></div>
+        <div class="logo"><img src="{{ asset('images/aspira-logo.webp') }}" alt="Logo ASPIRA"></div>
 
         <h1>Sampaikan Aspirasi dan Pengaduanmu</h1>
 

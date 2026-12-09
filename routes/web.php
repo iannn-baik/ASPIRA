@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LaporanController;
@@ -75,6 +76,7 @@ Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        Route::get('/dashboard', fn () => view('admin.dashboard'))
-            ->name('dashboard');
+        Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
+        Route::get('/laporan/{laporan}', [AdminController::class, 'show'])->name('laporan.show');
+        Route::put('/laporan/{laporan}', [AdminController::class, 'update'])->name('laporan.update');
     });

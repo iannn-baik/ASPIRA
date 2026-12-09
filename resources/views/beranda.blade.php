@@ -20,6 +20,13 @@
 
 <section class="report-box-wrap">
     <div class="container">
+        @if($isAdmin)
+        <div class="report-box">
+            <div class="report-box-head">Panel Admin</div>
+            <p style="padding:1.5rem">Kamu masuk sebagai admin. Admin mengelola laporan, tidak membuat laporan.</p>
+            <p style="padding:0 1.5rem 1.5rem"><a href="{{ route('admin.dashboard') }}" class="btn btn-primary">Buka Dashboard Admin</a></p>
+        </div>
+        @else
         <div class="report-box">
             <div class="report-box-head">Sampaikan Laporan Anda</div>
 
@@ -123,6 +130,7 @@
                 </div>
             </form>
         </div>
+        @endif
     </div>
 </section>
 
@@ -150,38 +158,6 @@
         </div>
     </div>
 </section>
-
-{{-- JELAJAHI (halaman terpisah) --}}
-<section class="section">
-    <div class="container">
-        <div class="section-title">
-            <span class="label">JELAJAHI</span>
-            <h2>Informasi lainnya</h2>
-        </div>
-
-        <div class="explore">
-            <a href="{{ route('statistik') }}" class="explore-card c-purple">
-                <span class="explore-icon">▦</span>
-                <h3>Statistik</h3>
-                <p>Lihat jumlah laporan, status penanganan, dan kategori terbanyak.</p>
-                <span class="explore-more">Buka halaman →</span>
-            </a>
-            <a href="{{ route('laporan.publik') }}" class="explore-card c-green">
-                <span class="explore-icon">▤</span>
-                <h3>Laporan Publik</h3>
-                <p>Pantau laporan terbuka yang sedang ditindaklanjuti.</p>
-                <span class="explore-more">Buka halaman →</span>
-            </a>
-            <a href="{{ route('faq') }}" class="explore-card c-orange">
-                <span class="explore-icon">?</span>
-                <h3>FAQ</h3>
-                <p>Jawaban atas pertanyaan yang sering diajukan.</p>
-                <span class="explore-more">Buka halaman →</span>
-            </a>
-        </div>
-    </div>
-</section>
-
 <script>
     // Tab jenis laporan
     document.querySelectorAll('.tab').forEach(function (tab) {

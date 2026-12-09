@@ -13,8 +13,7 @@
 
     <section class="illustration">
         <div class="brand">
-            <div class="brand-icon">A</div>
-            <span>ASPIRA</span>
+            <img src="{{ asset('images/aspira-logo.webp') }}" alt="Logo ASPIRA" class="auth-aspira-logo">
         </div>
 
         <div class="illustration-content">
@@ -45,8 +44,7 @@
         <div class="login-card">
 
             <div class="mobile-brand">
-                <div class="brand-icon">A</div>
-                <span>ASPIRA</span>
+                <img src="{{ asset('images/aspira-logo.webp') }}" alt="Logo ASPIRA" class="auth-aspira-logo-mobile">
             </div>
 
             <div class="welcome-text">

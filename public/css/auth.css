@@ -424,3 +424,8 @@ body {
 }
 =======
 >>>>>>> 8539ca7d03a75e9fda300092635991690f3976ae
+
+
+/* LOGO ASPIRA */
+.auth-aspira-logo { display: block; width: 190px; max-height: 82px; object-fit: contain; object-position: left center; }
+.auth-aspira-logo-mobile { display: block; width: 150px; height: auto; max-height: 65px; object-fit: contain; }
