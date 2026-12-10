@@ -20,15 +20,13 @@ class Laporan extends Model
         'tanggal_kejadian',
         'lokasi_kejadian',
         'anonim',
-        'rahasia',
         'tanggal_laporan'
     ];
 
     protected $casts = [
         'tanggal_kejadian' => 'date',
         'tanggal_laporan' => 'datetime',
-        'anonim' => 'boolean',
-        'rahasia' => 'boolean'
+        'anonim' => 'boolean'
     ];
 
     public function akun()

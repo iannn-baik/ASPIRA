@@ -37,7 +37,7 @@ class LaporanController extends Controller
 
         $request->session()->put('draft_laporan', $request->only([
             'id_jenis', 'id_kategori', 'id_instansi', 'judul', 'isi_laporan',
-            'tanggal_kejadian', 'lokasi_kejadian', 'anonim', 'rahasia',
+            'tanggal_kejadian', 'lokasi_kejadian', 'anonim',
         ]));
         $request->session()->put('url.intended', route('laporan.create'));
 
@@ -73,6 +73,17 @@ class LaporanController extends Controller
             'lampiran.*.max'      => 'Ukuran tiap lampiran maksimal 2 MB.',
         ]);
 
+        // Cegah laporan dobel (klik kirim dua kali / refresh).
+        $sudahAda = Laporan::where('id_akun', $request->user()->id_akun)
+            ->where('judul', $data['judul'])
+            ->where('isi_laporan', $data['isi_laporan'])
+            ->where('created_at', '>=', now()->subMinutes(10))
+            ->exists();
+
+        if ($sudahAda) {
+            return redirect()->route('laporan.index')->with('success', 'Laporan ini sudah pernah terkirim.');
+        }
+
         $status = StatusLaporan::firstOrCreate(['nama_status' => 'Menunggu']);
 
         DB::transaction(function () use ($request, $data, $status) {
@@ -87,7 +98,6 @@ class LaporanController extends Controller
                 'tanggal_kejadian' => $data['tanggal_kejadian'] ?? null,
                 'lokasi_kejadian'  => $data['lokasi_kejadian'] ?? null,
                 'anonim'           => $request->boolean('anonim'),
-                'rahasia'          => $request->boolean('rahasia'),
             ]);
 
             RiwayatStatus::create([

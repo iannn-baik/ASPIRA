@@ -11,31 +11,17 @@
 <div class="app">
     <aside class="sidebar" id="sidebar">
         <div class="brand">
-            <div class="brand-logo">A</div>
-            <div>
-                <h2>ASPIRA</h2>
-                <small>Aspirasi Mahasiswa</small>
-            </div>
+            <img src="{{ asset('images/aspira-logo.webp') }}" alt="Logo ASPIRA" class="brand-logo-img">
         </div>
 
         <div class="menu-label">MENU UTAMA</div>
 
         <nav>
-            <a href="{{ route('beranda') }}" class="menu">
-                <span>⌂</span> Beranda
-            </a>
             <a href="{{ route('mahasiswa.dashboard') }}" class="menu active">
                 <span>▦</span> Dashboard
             </a>
-            <a href="{{ route('laporan.create') }}" class="menu">
-                <span>＋</span> Buat Laporan
-            </a>
-            <a href="{{ route('laporan.index') }}" class="menu">
-                <span>▤</span> Riwayat Laporan
-            </a>
-            <a href="{{ route('faq') }}" class="menu">
-                <span>◉</span> Informasi
-            </a>
+
+
         </nav>
 
         <div class="menu-label">AKUN</div>
@@ -62,6 +48,8 @@
         <header class="topbar">
             <button class="hamburger" onclick="toggleSidebar()">☰</button>
             <div class="breadcrumb">Halaman / <strong>Dashboard</strong></div>
+
+            <a href="{{ route('beranda') }}" class="primary-button">Ke Beranda</a>
 
             <div class="user-info">
                 <div class="avatar">
@@ -119,9 +107,6 @@
                     <h2>Ringkasan Laporan</h2>
                     <p>Pantau perkembangan laporan yang kamu kirimkan.</p>
                 </div>
-                <a href="{{ route('laporan.create') }}" class="primary-button">
-                    ＋ Buat Laporan
-                </a>
             </div>
 
             <div class="stats">
@@ -207,5 +192,10 @@ function toggleSidebar() {
 }
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
+<script src="{{ asset('js/dashboard-motion.js') }}"></script>
 </body>
 </html>

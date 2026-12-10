@@ -40,7 +40,6 @@
                         {{ $item->kategori->nama_kategori ?? '-' }}
                         · {{ $item->tanggal_laporan?->translatedFormat('d M Y, H:i') }}
                         @if($item->anonim) · Anonim @endif
-                        @if($item->rahasia) · Rahasia @endif
                     </small>
                 </article>
             @empty

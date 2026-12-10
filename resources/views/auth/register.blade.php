@@ -1,14 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Akun | ASPIRA</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
     <style>
+<<<<<<< HEAD
         * {
             margin: 0;
             padding: 0;
@@ -218,107 +216,117 @@
                 padding: 30px 25px;
             }
         }
+
+        .alert ul { padding-left: 18px; }
+        .login-section { padding-top: 40px; padding-bottom: 40px; }
+        .form-group { margin-bottom: 18px; }
+
     </style>
 </head>
-
 <body>
 
-<div class="container">
+<div class="login-wrapper">
+
 
     <div class="left-panel">
         <div class="logo"><img src="{{ asset('images/aspira-logo.webp') }}" alt="Logo ASPIRA"></div>
 
-        <h1>Sampaikan Aspirasi dan Pengaduanmu</h1>
+    <main class="login-section">
+        <div class="login-card">
 
-        <p>
-            Buat akun ASPIRA untuk menyampaikan pengaduan,
-            aspirasi, dan kebutuhan informasi terkait
-            pelayanan kampus secara mudah.
-        </p>
 
-        <div class="left-footer">
-            Sistem Informasi Aspirasi dan Pengaduan
+            <div class="mobile-brand">
+                <img src="{{ asset('images/aspira-logo.webp') }}" alt="Logo ASPIRA" class="auth-aspira-logo-mobile">
+            </div>
+
+            <div class="welcome-text">
+                <span class="subtitle">BUAT AKUN BARU</span>
+                <h2>Daftar ke ASPIRA</h2>
+                <p>Lengkapi data berikut untuk mendaftar ke layanan ASPIRA.</p>
+            </div>
+
+            @if ($errors->any())
+                <div class="alert">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="{{ route('register.process') }}" method="POST">
+                @csrf
+
+                <div class="form-group">
+                    <label for="nama_lengkap">Nama Lengkap</label>
+                    <input type="text" id="nama_lengkap" name="nama_lengkap"
+                           value="{{ old('nama_lengkap') }}"
+                           placeholder="Masukkan nama lengkap" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="nim">Nomor Induk Mahasiswa (NIM)</label>
+                    <input type="text" id="nim" name="nim"
+                           value="{{ old('nim') }}"
+                           placeholder="Masukkan NIM" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email"
+                           value="{{ old('email') }}"
+                           placeholder="nama@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fakultas">Fakultas</label>
+                    <input type="text" id="fakultas" name="fakultas"
+                           value="{{ old('fakultas') }}"
+                           placeholder="Masukkan fakultas" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="program_studi">Program Studi</label>
+                    <input type="text" id="program_studi" name="program_studi"
+                           value="{{ old('program_studi') }}"
+                           placeholder="Masukkan program studi" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Minimal 8 karakter" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password_confirmation">Konfirmasi Password</label>
+                    <input type="password" id="password_confirmation" name="password_confirmation"
+                           placeholder="Ulangi password" required>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Daftar Sekarang
+                    <span></span>
+                </button>
+            </form>
+
+            <div class="register-link">
+                Sudah punya akun?
+                <a href="{{ route('login') }}">Masuk di sini</a>
+            </div>
+
+            <div class="register-link">
+                <a href="{{ route('beranda') }}"> Kembali ke beranda</a>
+            </div>
+
+            <div class="login-footer">
+                ASPIRA · Layanan Aspirasi dan Pengaduan Mahasiswa
+            </div>
+
         </div>
-    </div>
+    </main>
 
-    <div class="right-panel">
-
-        <div class="form-header">
-            <h2>Buat Akun</h2>
-            <p>Lengkapi data berikut untuk mendaftar ke ASPIRA.</p>
-        </div>
-
-        @if ($errors->any())
-            <div class="error-box">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
-        <form action="{{ route('register.process') }}" method="POST">
-            @csrf
-
-            <div class="form-group">
-                <label>Nama Lengkap</label>
-                <input type="text" name="nama_lengkap"
-                    placeholder="Masukkan nama lengkap"
-                    value="{{ old('nama_lengkap') }}" required>
-            </div>
-
-            <div class="form-group">
-                <label>Nomor Induk Mahasiswa (NIM)</label>
-                <input type="text" name="nim"
-                    placeholder="Masukkan NIM"
-                    value="{{ old('nim') }}" required>
-            </div>
-
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" name="email"
-                    placeholder="nama@email.com"
-                    value="{{ old('email') }}" required>
-            </div>
-
-            <div class="form-group">
-                <label>Fakultas</label>
-                <input type="text" name="fakultas"
-                    placeholder="Masukkan fakultas"
-                    value="{{ old('fakultas') }}" required>
-            </div>
-
-            <div class="form-group">
-                <label>Program Studi</label>
-                <input type="text" name="program_studi"
-                    placeholder="Masukkan program studi"
-                    value="{{ old('program_studi') }}" required>
-            </div>
-
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" name="password"
-                    placeholder="Minimal 8 karakter" required>
-            </div>
-
-            <div class="form-group">
-                <label>Konfirmasi Password</label>
-                <input type="password" name="password_confirmation"
-                    placeholder="Ulangi password" required>
-            </div>
-
-            <button type="submit" class="btn-submit">
-                Daftar Sekarang
-            </button>
-        </form>
-
-        <div class="login-link">
-            Sudah punya akun?
-            <a href="{{ route('login') }}">Masuk di sini</a>
-        </div>
-
-    </div>
 </div>
 
 </body>

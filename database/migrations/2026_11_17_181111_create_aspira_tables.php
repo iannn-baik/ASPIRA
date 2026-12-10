@@ -80,7 +80,6 @@ return new class extends Migration
             $table->date('tanggal_kejadian')->nullable();
             $table->string('lokasi_kejadian', 150)->nullable();
             $table->boolean('anonim')->default(false);
-            $table->boolean('rahasia')->default(false);
             $table->timestamp('tanggal_laporan')->useCurrent();
             $table->timestamps();
         });

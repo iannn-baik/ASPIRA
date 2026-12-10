@@ -19,7 +19,7 @@ body {
 
 /* PANEL KIRI */
 .illustration {
-    background: linear-gradient(145deg, #176daf, #0c4e87);
+    background: #176daf;
     color: white;
     padding: 42px 55px;
     display: flex;
@@ -386,14 +386,14 @@ body {
         margin-top: 40px;
     }
 }
-<<<<<<< HEAD
 
 /* ===== Login tanpa panel ilustrasi, latar biru lembut ===== */
 .login-wrapper {
     grid-template-columns: 1fr;
-    background: linear-gradient(145deg, #dcebfa, #f3f7fc 60%);
+    background: #dcebfa;
 }
 
+.illustration { display: none; }
 .login-section { padding: 30px 20px; }
 
 .login-card {
@@ -422,10 +422,13 @@ body {
 @media (max-width: 480px) {
     .login-card { padding: 30px 22px 24px; }
 }
-=======
->>>>>>> 8539ca7d03a75e9fda300092635991690f3976ae
-
 
 /* LOGO ASPIRA */
 .auth-aspira-logo { display: block; width: 190px; max-height: 82px; object-fit: contain; object-position: left center; }
 .auth-aspira-logo-mobile { display: block; width: 150px; height: auto; max-height: 65px; object-fit: contain; }
+
+
+/* Tanpa gradasi */
+.illustration { background: #176daf; }
+.login-wrapper { background: #eaf3fc; }
+

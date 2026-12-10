@@ -194,7 +194,7 @@ body {
 
 /* WELCOME */
 .welcome {
-    background: linear-gradient(110deg, #176daf, #398bd0);
+    background: #176daf;
     border-radius: 15px;
     padding: 30px 35px;
     color: white;
@@ -521,4 +521,15 @@ footer {
         font-size: 10px;
         white-space: nowrap;
     }
+}
+
+/* Tanpa gradasi */
+.welcome { background: #176daf; }
+
+/* LOGO SIDEBAR */
+.brand-logo-img {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
 }

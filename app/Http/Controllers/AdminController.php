@@ -31,7 +31,6 @@ class AdminController extends Controller
         return view('admin.show', compact('laporan', 'status'));
     }
 
-    /** Ubah status dan/atau kirim tanggapan. */
     public function update(Request $request, Laporan $laporan)
     {
         $data = $request->validate([
@@ -42,6 +41,7 @@ class AdminController extends Controller
         DB::transaction(function () use ($request, $laporan, $data) {
             if ((int) $data['id_status'] !== (int) $laporan->id_status) {
                 $laporan->update(['id_status' => $data['id_status']]);
+
                 $laporan->riwayatStatus()->create([
                     'id_status' => $data['id_status'],
                     'id_akun' => $request->user()->id_akun,
@@ -50,7 +50,13 @@ class AdminController extends Controller
                 ]);
             }
 
-            if (! empty($data['isi_tanggapan'])) {
+            $dobel = !empty($data['isi_tanggapan']) && $laporan->tanggapan()
+                ->where('id_akun', $request->user()->id_akun)
+                ->where('isi_tanggapan', $data['isi_tanggapan'])
+                ->where('tanggal_tanggapan', '>=', now()->subMinutes(5))
+                ->exists();
+
+            if (!empty($data['isi_tanggapan']) && !$dobel) {
                 $laporan->tanggapan()->create([
                     'id_akun' => $request->user()->id_akun,
                     'isi_tanggapan' => $data['isi_tanggapan'],

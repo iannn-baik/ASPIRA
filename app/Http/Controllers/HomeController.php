@@ -47,10 +47,10 @@ class HomeController extends Controller
         return view('statistik', compact('stats', 'perStatus', 'perKategori', 'maxKategori', 'totalLaporan'));
     }
 
-    /** Halaman Laporan Publik (hanya laporan yang tidak rahasia, tanpa identitas pelapor) */
+    /** Halaman Laporan Publik (tanpa identitas pelapor) */
     public function laporanPublik(Request $request)
     {
-        $query = Laporan::with(['status', 'kategori', 'jenis'])->where('rahasia', false);
+        $query = Laporan::with(['status', 'kategori', 'jenis']);
 
         if ($request->filled('kategori')) {
             $query->where('id_kategori', $request->kategori);

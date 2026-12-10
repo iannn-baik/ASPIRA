@@ -96,10 +96,6 @@
                     <input type="checkbox" name="anonim" value="1" @checked(old('anonim', $draft['anonim'] ?? null))>
                     <span><strong>Kirim sebagai anonim</strong><br><small>Namamu disembunyikan dari pihak yang menindaklanjuti.</small></span>
                 </label>
-                <label class="check">
-                    <input type="checkbox" name="rahasia" value="1" @checked(old('rahasia', $draft['rahasia'] ?? null))>
-                    <span><strong>Laporan rahasia</strong><br><small>Laporan tidak ditampilkan di beranda publik.</small></span>
-                </label>
             </div>
 
             <div class="form-actions">

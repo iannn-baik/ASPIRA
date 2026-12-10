@@ -112,7 +112,6 @@
                                 <span class="file-info" id="fileInfo"></span>
                             @endif
                             <label class="check-inline"><input type="checkbox" name="anonim" value="1" @checked(old('anonim'))> Anonim</label>
-                            <label class="check-inline"><input type="checkbox" name="rahasia" value="1" @checked(old('rahasia'))> Rahasia</label>
                         </div>
 
                         @if($isMahasiswa)
