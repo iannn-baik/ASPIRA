@@ -350,8 +350,6 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 560px) {
     .aspira-logo { width: 126px; height: 43px; }
 }
-<<<<<<< HEAD
-=======
 
 /* ===== Konsistensi kartu laporan ===== */
 .report-list.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -389,4 +387,3 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
     #scrollProgress { display: none; }
 }
->>>>>>> e741339 (udah ngantuk aku)

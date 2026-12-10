@@ -62,12 +62,6 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
             return view('mahasiswa.profil');
         })->name('profil');
 
-        Route::get('/profil/edit', function () {
-            return view('mahasiswa.lengkapi-profil');
-        })->name('profil.edit');
-
-        Route::put('/profil', [AuthController::class, 'updateProfil'])
-            ->name('profil.update');
     });
 });
 

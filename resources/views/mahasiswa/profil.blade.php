@@ -178,10 +178,6 @@
                     </div>
 
                 </div>
-
-                <!-- <a href="{{ route('mahasiswa.profil.edit') }}" class="edit-button">
-                    ✎ Lengkapi / Edit Profil
-                </a> -->
             </div>
 
             <footer>
