@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'Detail Laporan')
 @section('content')
-<p style="margin-bottom:14px"><a href="{{ route('admin.dashboard') }}" style="color:var(--primary)">← Kembali ke daftar</a></p>
+<p class="back"><a href="{{ route('admin.dashboard') }}">Kembali ke daftar</a></p>
 
 <div class="grid">
     <div>
@@ -23,7 +23,7 @@
             @if($laporan->lampiran->count())
                 <div style="margin-top:16px">
                     @foreach($laporan->lampiran as $file)
-                        <a class="btn light" style="margin:0 6px 6px 0" href="{{ asset('storage/'.$file->path_file) }}" target="_blank">📎 {{ $file->nama_file }}</a>
+                        <a class="btn light" style="margin:0 6px 6px 0" href="{{ asset('storage/'.$file->path_file) }}" target="_blank">{{ $file->nama_file }}</a>
                     @endforeach
                 </div>
             @endif

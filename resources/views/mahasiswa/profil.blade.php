@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil Mahasiswa | ASPIRA</title>
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ui.css') }}">
 
     <style>
         .profile-card {
@@ -78,7 +79,7 @@
         <div class="menu-label">MENU UTAMA</div>
         <nav>
             <a href="{{ route('mahasiswa.dashboard') }}" class="menu">
-                <span>▦</span> Dashboard
+                Dashboard
             </a>
 
 
@@ -87,7 +88,7 @@
         <div class="menu-label">AKUN</div>
         <nav>
             <a href="{{ route('mahasiswa.profil') }}" class="menu active">
-                <span>♙</span> Profil Saya
+                Profil Saya
             </a>
         </nav>
 
@@ -98,14 +99,14 @@
             </div>
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button class="logout" type="submit">↪ Keluar</button>
+                <button class="logout" type="submit">Keluar</button>
             </form>
         </div>
     </aside>
 
     <main class="main">
         <header class="topbar">
-            <button class="hamburger" onclick="toggleSidebar()">☰</button>
+            <button class="hamburger" onclick="toggleSidebar()"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
 
             <div class="breadcrumb">
                 Halaman / <strong>Profil Saya</strong>
@@ -131,7 +132,6 @@
                     <h1>Profil Saya</h1>
                     <p>Informasi identitas akun mahasiswa ASPIRA.</p>
                 </div>
-                <div class="welcome-icon">♙</div>
             </div>
 
             <div class="profile-card">
@@ -193,10 +193,6 @@ function toggleSidebar() {
 }
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
-<script src="{{ asset('js/dashboard-motion.js') }}"></script>
+@include('layouts.partials.motion')
 </body>
 </html>

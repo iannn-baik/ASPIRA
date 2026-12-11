@@ -6,8 +6,8 @@
 <section class="page-head head-green">
     <div class="container">
         <span class="label">LAPORAN PUBLIK</span>
-        <h1>Laporan yang sedang berjalan</h1>
-        <p>Hanya laporan yang bersifat terbuka. Identitas pelapor tidak ditampilkan.</p>
+        <h1>Laporan yang masuk</h1>
+        <p>Daftar laporan yang masuk ke ASPIRA. Nama pelapor tidak ditampilkan.</p>
     </div>
 </section>
 
@@ -40,9 +40,8 @@
                 </article>
             @empty
                 <div class="empty">
-                    <div>▤</div>
                     <strong>Tidak ada laporan</strong>
-                    <p>Belum ada laporan terbuka yang sesuai.</p>
+                    <p>Tidak ada laporan yang cocok dengan pencarianmu.</p>
                 </div>
             @endforelse
         </div>

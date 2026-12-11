@@ -100,7 +100,7 @@
 
             <div class="form-actions">
                 <a href="{{ route('beranda') }}" class="btn btn-outline">Batal</a>
-                <button type="submit" class="btn btn-primary btn-lg">Kirim Laporan →</button>
+                <button type="submit" class="btn btn-primary btn-lg">Kirim Laporan</button>
             </div>
         </form>
     </div>

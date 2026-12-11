@@ -44,7 +44,6 @@
                 </article>
             @empty
                 <div class="empty">
-                    <div>▤</div>
                     <strong>Belum ada laporan</strong>
                     <p>Kamu belum mengirimkan laporan apa pun.</p>
                 </div>

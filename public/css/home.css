@@ -294,9 +294,9 @@ a { color: inherit; text-decoration: none; }
 .stat span { color: rgba(255,255,255,.9); }
 .stat-icon { background: rgba(255,255,255,.22) !important; color: #fff !important; }
 .s-blue { background: #176daf; }
-.s-purple { background: #0c4e87; }
-.s-green { background: #2f7fc4; }
-.s-orange { background: #1d5fa3; }
+.s-purple { background: #176daf; }
+.s-green { background: #176daf; }
+.s-orange { background: #176daf; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
 .panel h3 { font-size: 16px; margin-bottom: 18px; }
@@ -372,9 +372,9 @@ a { color: inherit; text-decoration: none; }
 .explore-card.c-orange { background: #2f7fc4; }
 .page-head, .page-head.head-purple, .page-head.head-green, .page-head.head-orange { background: #176daf; }
 .s-blue { background: #176daf; }
-.s-purple { background: #0c4e87; }
-.s-green { background: #2f7fc4; }
-.s-orange { background: #1d5fa3; }
+.s-purple { background: #176daf; }
+.s-green { background: #176daf; }
+.s-orange { background: #176daf; }
 
 /* ===== Efek bergulir (Lenis + GSAP + Motion) ===== */
 html.lenis, html.lenis body { height: auto; }

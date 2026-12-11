@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Mahasiswa') | ASPIRA</title>
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ui.css') }}">
 </head>
 <body>
 <div class="app">
@@ -21,5 +22,6 @@
         @yield('content')
     </main>
 </div>
+@include('layouts.partials.motion')
 </body>
 </html>

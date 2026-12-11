@@ -31,7 +31,7 @@
         <thead><tr><th>Laporan</th><th>Jenis</th><th>Tanggal</th><th>Status</th></tr></thead>
         <tbody>
         @forelse($laporan as $item)
-            <tr>
+            <tr data-href="{{ route('admin.laporan.show', $item) }}">
                 <td>
                     <a class="jd" href="{{ route('admin.laporan.show', $item) }}">{{ \Illuminate\Support\Str::limit($item->judul, 50) }}</a><br>
                     <small>{{ $item->kategori->nama_kategori ?? '-' }}</small>

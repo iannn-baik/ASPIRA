@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Mahasiswa | ASPIRA</title>
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ui.css') }}">
 </head>
 <body>
 
@@ -22,7 +23,7 @@
 
         <nav>
             <a href="{{ route('mahasiswa.dashboard') }}" class="menu active">
-                <span>▦</span> Dashboard
+                Dashboard
             </a>
 
             <a href="{{ route('laporan.create') }}" class="menu">
@@ -30,7 +31,7 @@
             </a>
 
             <a href="{{ route('laporan.index') }}" class="menu">
-                <span>▤</span> Riwayat Laporan
+                Riwayat Laporan
             </a>
         </nav>
 
@@ -38,13 +39,13 @@
             <div class="help-box">
                 <strong>Butuh bantuan?</strong>
                 <p>Kunjungi halaman FAQ untuk informasi penggunaan ASPIRA.</p>
-                <a href="{{ route('faq') }}">Lihat FAQ →</a>
+                <a href="{{ route('faq') }}">Lihat FAQ</a>
             </div>
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button class="logout" type="submit">
-                    ↪ Keluar
+                    Keluar
                 </button>
             </form>
         </div>
@@ -54,7 +55,7 @@
     <main class="main">
 
         <header class="topbar">
-            <button class="hamburger" onclick="toggleSidebar()">☰</button>
+            <button class="hamburger" onclick="toggleSidebar()"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
 
             <div class="breadcrumb">
                 Halaman / <strong>Dashboard</strong>
@@ -118,7 +119,6 @@
                     </p>
                 </div>
 
-                <div class="welcome-icon">✦</div>
             </div>
 
             <div class="section-heading">
@@ -135,7 +135,6 @@
             <div class="stats">
 
                 <div class="stat-card">
-                    <div class="stat-icon blue">▤</div>
                     <div>
                         <span>Total Laporan</span>
                         <h2>{{ $totalLaporan }}</h2>
@@ -143,7 +142,6 @@
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon orange">◷</div>
                     <div>
                         <span>Menunggu</span>
                         <h2>{{ $menunggu }}</h2>
@@ -151,7 +149,6 @@
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon purple">↻</div>
                     <div>
                         <span>Diproses</span>
                         <h2>{{ $diproses }}</h2>
@@ -159,7 +156,6 @@
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon green">✓</div>
                     <div>
                         <span>Selesai</span>
                         <h2>{{ $selesai }}</h2>
@@ -175,7 +171,7 @@
                 </div>
 
                 <a href="{{ route('laporan.index') }}" class="text-link">
-                    Lihat semua →
+                    Lihat semua
                 </a>
             </div>
 
@@ -185,14 +181,13 @@
 
                     <div class="report-item">
 
-                        <div class="report-icon">▤</div>
 
                         <div class="report-detail">
                             <strong>{{ $report->judul }}</strong>
 
                             <small>
                                 {{ $report->jenis->nama_jenis ?? 'Laporan' }}
-                                · {{ $report->tanggal_laporan }}
+                                · {{ \Illuminate\Support\Carbon::parse($report->tanggal_laporan)->translatedFormat('d M Y') }}
                             </small>
                         </div>
 
@@ -205,7 +200,6 @@
                 @empty
 
                     <div class="empty-state">
-                        <div>▤</div>
                         <strong>Belum ada laporan</strong>
                         <p>Kamu belum mengirimkan laporan apa pun.</p>
 
@@ -233,5 +227,6 @@ function toggleSidebar() {
 }
 </script>
 
+@include('layouts.partials.motion')
 </body>
 </html>

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'ASPIRA') | Aspirasi & Pengaduan Mahasiswa</title>
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ui.css') }}">
 </head>
 <body>
 <div id="scrollProgress"></div>
@@ -27,9 +28,7 @@
         <button class="nav-toggle"
                 type="button"
                 aria-label="Buka menu"
-                onclick="document.getElementById('navMenu').classList.toggle('open')">
-            ☰
-        </button>
+                onclick="document.getElementById('navMenu').classList.toggle('open')"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
 
         <nav class="nav-menu" id="navMenu">
             <div class="nav-links">
@@ -102,12 +101,12 @@
         </div>
 
         <div class="footer-social">
-            <h4>Sosial Media</h4>
+            <h4>Halaman</h4>
 
             <div class="social-links">
-                <a href="#">Instagram</a>
-                <a href="#">X</a>
-                <a href="#">YouTube</a>
+                <a href="{{ route('statistik') }}">Statistik</a>
+                <a href="{{ route('laporan.publik') }}">Laporan Publik</a>
+                <a href="{{ route('faq') }}">FAQ</a>
             </div>
         </div>
     </div>
@@ -133,10 +132,6 @@
 })();
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
-<script src="{{ asset('js/motion.js') }}"></script>
+@include('layouts.partials.motion')
 </body>
 </html>

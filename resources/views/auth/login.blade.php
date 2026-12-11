@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk | ASPIRA</title>
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ui.css') }}">
 </head>
 <body>
 
@@ -19,7 +20,6 @@
         <div class="illustration-content">
             <div class="illustration-circle">
                 <div class="illustration-card">
-                    <div class="mini-icon">✓</div>
                     <div class="mini-lines">
                         <span></span>
                         <span></span>
@@ -27,8 +27,6 @@
                     </div>
                     <div class="mini-status">Laporan terkirim</div>
                 </div>
-                <div class="floating-icon">✦</div>
-                <div class="floating-icon second">✉</div>
             </div>
 
             <h1>Suarakan Aspirasi,<br>Wujudkan Perubahan.</h1>
@@ -101,7 +99,7 @@
 
                 <button type="submit" class="login-button">
                     Masuk ke ASPIRA
-                    <span>→</span>
+                    
                 </button>
             </form>
 
@@ -111,7 +109,7 @@
             </div>
 
             <div class="register-link">
-                <a href="{{ route('beranda') }}">← Kembali ke beranda</a>
+                <a href="{{ route('beranda') }}">Kembali ke beranda</a>
             </div>
 
             <div class="login-footer">
@@ -123,5 +121,6 @@
 
 </div>
 
+@include('layouts.partials.motion')
 </body>
 </html>

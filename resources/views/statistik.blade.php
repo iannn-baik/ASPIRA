@@ -6,18 +6,18 @@
 <section class="page-head head-purple">
     <div class="container">
         <span class="label">STATISTIK</span>
-        <h1>ASPIRA dalam angka</h1>
-        <p>Ringkasan laporan yang masuk dan perkembangan penanganannya.</p>
+        <h1>Statistik laporan</h1>
+        <p>Jumlah laporan berdasarkan status dan kategori.</p>
     </div>
 </section>
 
 <section class="section">
     <div class="container">
         <div class="stats">
-            <div class="stat s-blue"><div class="stat-icon blue">▤</div><strong>{{ number_format($stats['total']) }}</strong><span>Total Laporan</span></div>
-            <div class="stat s-purple"><div class="stat-icon purple">↻</div><strong>{{ number_format($stats['diproses']) }}</strong><span>Sedang Diproses</span></div>
-            <div class="stat s-green"><div class="stat-icon green">✓</div><strong>{{ number_format($stats['selesai']) }}</strong><span>Laporan Selesai</span></div>
-            <div class="stat s-orange"><div class="stat-icon orange">♙</div><strong>{{ number_format($stats['mahasiswa']) }}</strong><span>Mahasiswa Terdaftar</span></div>
+            <div class="stat s-blue"><strong>{{ number_format($stats['total']) }}</strong><span>Total laporan</span></div>
+            <div class="stat s-purple"><strong>{{ number_format($stats['diproses']) }}</strong><span>Sedang diproses</span></div>
+            <div class="stat s-green"><strong>{{ number_format($stats['selesai']) }}</strong><span>Selesai</span></div>
+            <div class="stat s-orange"><strong>{{ number_format($stats['mahasiswa']) }}</strong><span>Mahasiswa Terdaftar</span></div>
         </div>
 
         <div class="two-col">

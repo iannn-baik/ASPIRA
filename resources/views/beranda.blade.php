@@ -10,26 +10,20 @@
 
 @section('content')
 
-{{-- HERO + FORM LAPORAN --}}
-<section class="hero" id="beranda">
+{{-- HEADER BIRU (sama seperti halaman Statistik) --}}
+<section class="page-head" id="beranda">
     <div class="container">
-        <h1>Layanan Aspirasi dan Pengaduan Online Mahasiswa</h1>
-        <p>Sampaikan laporan Anda langsung kepada instansi kampus yang berwenang secara cepat, aman, dan tervalidasi.</p>
+        <span class="label">LAPORAN</span>
+        <h1>Sampaikan laporan ke kampus</h1>
+        <p>Pantau statusnya sampai selesai.</p>
     </div>
 </section>
 
-<section class="report-box-wrap">
+{{-- FORM LAPORAN --}}
+<section class="section home-form">
     <div class="container">
-        @if($isAdmin)
         <div class="report-box">
-            <div class="report-box-head">Panel Admin</div>
-            <p style="padding:1.5rem">Kamu masuk sebagai admin. Admin mengelola laporan, tidak membuat laporan.</p>
-            <p style="padding:0 1.5rem 1.5rem"><a href="{{ route('admin.dashboard') }}" class="btn btn-primary">Buka Dashboard Admin</a></p>
-        </div>
-        @else
-        <div class="report-box">
-            <div class="report-box-head">Sampaikan Laporan Anda</div>
-
+            <div class="report-box-head">Buat laporan</div>
             <form id="formLaporan"
                   action="{{ $isMahasiswa ? route('laporan.store') : route('laporan.lanjut') }}"
                   method="POST" enctype="multipart/form-data">
@@ -57,9 +51,7 @@
                     @endif
 
                     <div class="notice">
-                        <span class="notice-icon">!</span>
-                        Perhatikan cara menyampaikan aduan yang baik, benar, dan sopan.
-                        <a href="#alur">Lihat Panduan</a>
+                        Jelaskan apa yang terjadi, di mana, dan kapan agar laporan mudah ditindaklanjuti. <a href="#alur">Lihat alur laporan</a>
                     </div>
 
                     <div class="form-group">
@@ -107,7 +99,7 @@
                     <div class="report-actions">
                         <div class="report-options">
                             @if($isMahasiswa)
-                                <label class="btn btn-outline btn-sm" for="lampiran">🔗 Upload Lampiran</label>
+                                <label class="btn btn-outline btn-sm" for="lampiran">Upload Lampiran</label>
                                 <input type="file" id="lampiran" name="lampiran[]" multiple accept=".jpg,.jpeg,.png,.pdf" hidden>
                                 <span class="file-info" id="fileInfo"></span>
                             @endif
@@ -124,37 +116,30 @@
                     </div>
 
                     @guest
-                        <p class="form-hint">Isianmu akan tersimpan sementara dan dipulihkan setelah kamu masuk atau mendaftar. Lampiran dapat diunggah setelah masuk.</p>
+                        <p class="form-hint">Isian formulir disimpan sementara dan dipulihkan setelah kamu masuk atau mendaftar. Lampiran baru bisa diunggah setelah masuk.</p>
                     @endguest
                 </div>
             </form>
         </div>
-        @endif
     </div>
 </section>
 
 {{-- ALUR LAPORAN --}}
-<section class="section section-alt" id="alur">
+<section class="alur-section" id="alur">
     <div class="container">
-        <div class="alur-head">
+        <div class="alur-intro">
             <div>
-                <h2>Langkah Alur Laporan Anda</h2>
-                <p>Setiap laporan yang dikirim akan diproses sesuai standar operasional baku kampus.</p>
+                <h2>Alur laporan</h2>
+                <p>Status laporanmu bisa dipantau di dashboard.</p>
             </div>
-            <a href="{{ route('faq') }}" class="link-more">Pelajari Selengkapnya →</a>
+            <a href="{{ route('faq') }}" class="btn btn-outline">Baca FAQ</a>
         </div>
-
-        <div class="alur">
-            <div class="alur-step"><span class="alur-icon blue">✎</span> Tulis Laporan</div>
-            <span class="alur-arrow">→</span>
-            <div class="alur-step"><span class="alur-icon orange">◷</span> Proses Verifikasi</div>
-            <span class="alur-arrow">→</span>
-            <div class="alur-step"><span class="alur-icon sky">➤</span> Tindak Lanjut</div>
-            <span class="alur-arrow">→</span>
-            <div class="alur-step"><span class="alur-icon purple">✉</span> Beri Tanggapan</div>
-            <span class="alur-arrow">→</span>
-            <div class="alur-step"><span class="alur-icon green">✓</span> Selesai</div>
-        </div>
+        <ol class="alur-list">
+            <li class="alur-item"><span class="alur-no">1</span><h3>Tulis laporan</h3><p>Pilih jenis dan kategori, lalu kirim.</p></li>
+            <li class="alur-item"><span class="alur-no">2</span><h3>Diterima</h3><p>Status awal: Menunggu.</p></li>
+            <li class="alur-item"><span class="alur-no">3</span><h3>Diperiksa admin</h3><p>Status menjadi Diproses. Admin bisa menulis tanggapan.</p></li>
+            <li class="alur-item"><span class="alur-no">4</span><h3>Selesai</h3><p>Status akhir: Selesai atau Ditolak.</p></li>
+        </ol>
     </div>
 </section>
 <script>
