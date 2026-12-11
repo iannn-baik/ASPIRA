@@ -17,7 +17,7 @@
     <form method="GET" class="filter">
         <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul laporan...">
         <select name="status">
-            <option value="">Semua status</option>
+            <option value="">Semua Status</option>
             @foreach($status as $s)
                 <option value="{{ $s->id_status }}" @selected(request('status') == $s->id_status)>{{ $s->nama_status }}</option>
             @endforeach
